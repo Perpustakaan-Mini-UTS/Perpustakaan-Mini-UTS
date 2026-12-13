@@ -3,7 +3,7 @@ class CatalogModel {
   final String title;
   final String body;
 
-  CatalogModel({
+  const CatalogModel({
     required this.id,
     required this.title,
     required this.body,
@@ -11,9 +11,9 @@ class CatalogModel {
 
   factory CatalogModel.fromJson(Map<String, dynamic> json) {
     return CatalogModel(
-      id: json['id'] ?? 0,
-      title: json['title'] ?? '',
-      body: json['body'] ?? '',
+      id: (json['id'] as num?)?.toInt() ?? 0,
+      title: (json['title'] as String?) ?? '',
+      body: (json['body'] as String?) ?? '',
     );
   }
 }

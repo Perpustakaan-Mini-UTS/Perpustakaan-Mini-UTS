@@ -45,14 +45,37 @@ class ListApiScreen extends StatelessWidget {
       itemBuilder: (ctx, i) {
         final item = provider.catalogs[i];
         return ListTile(
-          leading: CircleAvatar(child: Text(item.id.toString())),
+          leading: Hero(
+            tag: 'catalog_avatar_${item.id}',
+            child: CircleAvatar(child: Text(item.id.toString())),
+          ),
           title: Text(item.title, maxLines: 1, overflow: TextOverflow.ellipsis),
           subtitle:
               Text(item.body, maxLines: 2, overflow: TextOverflow.ellipsis),
           onTap: () {
             Navigator.push(
               context,
-              MaterialPageRoute(builder: (_) => DetailApiScreen(catalog: item)),
+              PageRouteBuilder(
+                transitionDuration: const Duration(milliseconds: 300),
+                reverseTransitionDuration: const Duration(milliseconds: 250),
+                pageBuilder: (_, __, ___) => DetailApiScreen(catalog: item),
+                transitionsBuilder: (_, animation, __, child) {
+                  final curved = CurvedAnimation(
+                    parent: animation,
+                    curve: Curves.easeOutCubic,
+                  );
+                  return FadeTransition(
+                    opacity: curved,
+                    child: SlideTransition(
+                      position: Tween<Offset>(
+                        begin: const Offset(0.06, 0.0),
+                        end: Offset.zero,
+                      ).animate(curved),
+                      child: child,
+                    ),
+                  );
+                },
+              ),
             );
           },
         );

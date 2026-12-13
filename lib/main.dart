@@ -9,7 +9,11 @@ import 'providers/api_provider.dart';
 import 'views/login_screen.dart';
 import 'views/home_crud_screen.dart';
 
-void main() async {
+final GlobalKey<ScaffoldMessengerState> rootScaffoldMessengerKey =
+    GlobalKey<ScaffoldMessengerState>();
+
+// Pemanggilan agar terkoneksi dengan Firebase
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -30,8 +34,12 @@ class MyApp extends StatelessWidget {
       ],
       child: MaterialApp(
         title: 'Perpustakaan Mini',
+        scaffoldMessengerKey: rootScaffoldMessengerKey,
         debugShowCheckedModeBanner: false,
-        theme: ThemeData(primarySwatch: Colors.indigo),
+        theme: ThemeData(
+          colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
+          useMaterial3: true,
+        ),
         home: const AuthWrapper(),
       ),
     );
@@ -43,7 +51,7 @@ class AuthWrapper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final auth = Provider.of<AuthProvider>(context);
+    final auth = context.watch<AuthProvider>();
     return auth.isAuthenticated ? const HomeCrudScreen() : const LoginScreen();
   }
 }

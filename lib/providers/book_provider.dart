@@ -11,6 +11,7 @@ class BookProvider extends ChangeNotifier {
   List<BookModel> _books = [];
   String? _errorMessage;
   StreamSubscription<List<BookModel>>? _subscription;
+  bool _isDisposed = false;
 
   ViewState get state => _state;
   List<BookModel> get books => _books;
@@ -20,9 +21,15 @@ class BookProvider extends ChangeNotifier {
     listenToBooks();
   }
 
+  void _safeNotifyListeners() {
+    if (!_isDisposed) {
+      notifyListeners();
+    }
+  }
+
   void listenToBooks() {
     _state = ViewState.loading;
-    notifyListeners();
+    _safeNotifyListeners();
 
     _subscription?.cancel();
     _subscription = _service.streamBooks().listen(
@@ -36,12 +43,12 @@ class BookProvider extends ChangeNotifier {
         } else {
           _state = ViewState.loaded;
         }
-        notifyListeners();
+        _safeNotifyListeners();
       },
       onError: (error) {
         _state = ViewState.error;
         _errorMessage = error.toString();
-        notifyListeners();
+        _safeNotifyListeners();
       },
     );
   }
@@ -61,6 +68,7 @@ class BookProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
     _subscription?.cancel();
     super.dispose();
   }

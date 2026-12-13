@@ -14,10 +14,31 @@ class DetailApiScreen extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(catalog.title,
-                style:
-                    const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+            Row(
+              children: [
+                Hero(
+                  tag: 'catalog_avatar_${catalog.id}',
+                  child: CircleAvatar(
+                    radius: 24,
+                    child: Text(catalog.id.toString()),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Text(
+                  'Referensi #${catalog.id}',
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
             const SizedBox(height: 16),
+            Text(
+              catalog.title,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
             Text(catalog.body, style: const TextStyle(fontSize: 16)),
           ],
         ),
